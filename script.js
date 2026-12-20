@@ -1,11 +1,14 @@
 (function () {
   'use strict';
 
+  // Initialize Lucide icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
 
+  // =====================================================================
   // 1. LIQUID GLASS MOUSE-TRACKING SPECULAR LIGHT & 3D TILT
+  // =====================================================================
   document.querySelectorAll('.liquid-glass').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       var rect = el.getBoundingClientRect();
@@ -21,7 +24,9 @@
         var rect = card.getBoundingClientRect();
         var x = (e.clientX - rect.left) / rect.width - 0.5;
         var y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = 'rotateX(' + (-y * 10).toFixed(2) + 'deg) rotateY(' + (x * 10).toFixed(2) + 'deg) translateZ(6px)';
+        var rotateY = x * 10;
+        var rotateX = -y * 10;
+        card.style.transform = 'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateZ(6px)';
       });
       card.addEventListener('pointerleave', function () {
         card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
@@ -29,7 +34,9 @@
     });
   }
 
+  // =====================================================================
   // 2. SCROLL PROGRESS, REVEAL CHOREOGRAPHY & SCROLL-SPY NAV
+  // =====================================================================
   var progressBar = document.getElementById('scroll-progress');
   var navLinks = document.querySelectorAll('.nav-link');
   var sections = Array.from(document.querySelectorAll('main section[id]'));
@@ -38,20 +45,31 @@
     var scrollTop = window.scrollY || document.documentElement.scrollTop;
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
     var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    if (progressBar) progressBar.style.width = pct + '%';
+    if (progressBar) {
+      progressBar.style.width = pct + '%';
+    }
 
+    // Scroll spy
     var currentId = '';
     sections.forEach(function (sec) {
-      if (scrollTop >= sec.offsetTop - 160) currentId = sec.id;
+      var top = sec.offsetTop - 160;
+      if (scrollTop >= top) {
+        currentId = sec.id;
+      }
     });
     navLinks.forEach(function (link) {
-      link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+      if (link.getAttribute('data-section') === currentId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
     });
   }
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
+  // Reveal Observer
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -71,6 +89,7 @@
     });
   }
 
+  // Mobile Navigation Drawer
   var mobileBtn = document.getElementById('mobile-menu-btn');
   var mobileMenu = document.getElementById('mobile-menu');
   if (mobileBtn && mobileMenu) {
@@ -86,6 +105,7 @@
     });
   }
 
+  // Back to Top
   var topBtn = document.getElementById('back-to-top');
   if (topBtn) {
     topBtn.addEventListener('click', function () {
@@ -93,7 +113,9 @@
     });
   }
 
+  // =====================================================================
   // 3. ABOUT FOCUS PILLARS INTERACTION
+  // =====================================================================
   var focusData = {
     ai: {
       title: 'Experimenting with AI Systems',
@@ -132,7 +154,9 @@
     });
   });
 
+  // =====================================================================
   // 4. PHILOSOPHY CONTRAST TOGGLE
+  // =====================================================================
   var philModes = {
     thinking: [
       { label: '01 / Questioning', title: 'Prompts Curiosity', text: 'Encourages users to ask sharper follow-up questions instead of stopping at the first response.' },
@@ -181,7 +205,9 @@
   }
   renderPhilosophy('thinking');
 
+  // =====================================================================
   // 5. ZLAUDEAI CURRENT VS VISION TABS
+  // =====================================================================
   var zTabCurrent = document.getElementById('zlaude-tab-current');
   var zTabVision = document.getElementById('zlaude-tab-vision');
   var zPanelCurrent = document.getElementById('zlaude-panel-current');
@@ -206,7 +232,9 @@
     });
   }
 
-  // 6. SELECTED PROJECTS DETAIL MODAL
+  // =====================================================================
+  // 6. SELECTED PROJECTS DETAIL MODAL (STRICTLY GROUNDED)
+  // =====================================================================
   var projectRecords = {
     zlaude: {
       title: 'ZlaudeAI',
@@ -270,7 +298,9 @@
     });
   }
 
+  // =====================================================================
   // 7. VERIFIED CERTIFICATES GALLERY & LIGHTBOX
+  // =====================================================================
   var certificates = [
     {
       id: 'udyam-2026',
@@ -279,7 +309,7 @@
       title: 'Udyam Registration Certificate — ZLAUDE AI',
       type: 'Official Micro Enterprise Registration (UDYAM-AP-04-0160092)',
       date: '19 December 2026',
-      img: 'assets/cert_udyam_zlaude_ai.jpg'
+      img: '/.netlify/images?url=/assets/cert_udyam_zlaude_ai.jpg&w=800&q=75'
     },
     {
       id: 'ibr-2026',
@@ -288,7 +318,7 @@
       title: 'Indian World Record — Multi-Electronics Live Demonstration',
       type: 'Official Record Recognition',
       date: '15 August 2026',
-      img: 'assets/cert_indian_book_of_records.jpg'
+      img: '/.netlify/images?url=/assets/cert_indian_book_of_records.jpg&w=900&q=75'
     },
     {
       id: 'be10x',
@@ -297,7 +327,7 @@
       title: 'AI Tools & Claude Workshop',
       type: 'Certificate of Completion',
       date: 'August 30, 2026',
-      img: 'assets/cert_be10x.jpg'
+      img: '/.netlify/images?url=/assets/cert_be10x.jpg&w=700&q=75'
     },
     {
       id: 'freedom-jul09',
@@ -306,7 +336,7 @@
       title: 'Freedom with AI Masterclass',
       type: 'Certificate of Completion',
       date: '9 July 2026',
-      img: 'assets/cert_freedom_jul09.jpg'
+      img: '/.netlify/images?url=/assets/cert_freedom_jul09.jpg&w=700&q=75'
     },
     {
       id: 'freedom-jul04',
@@ -315,7 +345,7 @@
       title: 'Freedom with AI Masterclass',
       type: 'Certificate of Completion',
       date: '4 July 2026',
-      img: 'assets/cert_freedom_jul04.jpg'
+      img: '/.netlify/images?url=/assets/cert_freedom_jul04.jpg&w=700&q=75'
     },
     {
       id: 'freedom-jul02',
@@ -324,7 +354,7 @@
       title: 'Freedom with AI Masterclass',
       type: 'Certificate of Completion',
       date: '2 July 2026',
-      img: 'assets/cert_freedom_jul02.jpg'
+      img: '/.netlify/images?url=/assets/cert_freedom_jul02.jpg&w=700&q=75'
     },
     {
       id: 'freedom-jun13',
@@ -333,7 +363,7 @@
       title: 'Freedom with AI Masterclass',
       type: 'Certificate of Completion',
       date: '13 June 2026',
-      img: 'assets/cert_freedom_jun13.jpg'
+      img: '/.netlify/images?url=/assets/cert_freedom_jun13.jpg&w=700&q=75'
     },
     {
       id: 'outskill',
@@ -342,7 +372,7 @@
       title: 'Generative AI Mastermind',
       type: 'Certificate of Completion',
       date: 'Date not printed on certificate',
-      img: 'assets/cert_outskill.jpg'
+      img: '/.netlify/images?url=/assets/cert_outskill.jpg&w=700&q=75'
     },
     {
       id: 'scaler',
@@ -351,7 +381,7 @@
       title: 'SOLID Principles Every Developer Must Know',
       type: 'Certificate of Participation',
       date: 'Date illegible on source scan',
-      img: 'assets/cert_scaler.jpg'
+      img: '/.netlify/images?url=/assets/cert_scaler.jpg&w=700&q=75'
     }
   ];
 
@@ -370,7 +400,7 @@
       return (
         '<button type="button" data-cert-id="' + c.id + '" class="cert-card text-left liquid-glass rounded-3xl p-4 group focus:outline-none">' +
           '<div class="rounded-2xl overflow-hidden border border-hairline bg-black aspect-[16/11] mb-4">' +
-            '<img src="' + c.img + '" alt="' + c.org + ' — ' + c.title + '" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
+            '<img src="' + c.img + '" alt="' + c.org + ' — ' + c.title + '" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" decoding="async" />' +
           '</div>' +
           '<div class="px-1 space-y-1">' +
             '<div class="flex items-center justify-between gap-2">' +
@@ -384,6 +414,7 @@
       );
     }).join('');
 
+    // Bind lightbox click & glass light tracking
     certGrid.querySelectorAll('.cert-card').forEach(function (btn) {
       btn.addEventListener('pointermove', function (e) {
         var rect = btn.getBoundingClientRect();
@@ -472,7 +503,7 @@
       if (!certModal) return;
       certModalOrg.textContent = 'Google Search • Public Recognition';
       certModalTitle.textContent = 'Zlaude AI — Indexed Public Overview';
-      certModalImg.src = 'assets/google_search_zlaude_ai.jpg';
+      certModalImg.src = '/.netlify/images?url=/assets/google_search_zlaude_ai.jpg&w=800&q=75';
       certModalImg.alt = 'Google Search overview for Zlaude AI founded by Eswar Kutala';
       certModalDate.textContent = 'Public search presence for Zlaude AI & Eswar Kutala';
       certModal.classList.remove('hidden');
@@ -480,7 +511,7 @@
     });
   }
 
-  // Monochrome Luxury Celebration Sparkle Burst
+  // Monochrome Luxury Celebration Sparkle Burst (for Udyam Milestone)
   var celebCanvas = document.getElementById('celebration-canvas');
   var celebParticles = [];
   var celebAnimating = false;
@@ -557,7 +588,7 @@
 
   var celebBtn = document.getElementById('celebrate-udyam-btn');
   if (celebBtn) {
-    celebBtn.addEventListener('click', function () {
+    celebBtn.addEventListener('click', function (e) {
       var rect = celebBtn.getBoundingClientRect();
       triggerCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2);
     });
@@ -565,7 +596,9 @@
 
   renderCertificates('all');
 
-  // 8. CONTACT FORM -> WHATSAPP DIRECT (+91 8555947228)
+  // =====================================================================
+  // 8. CONTACT FORM HANDLER (IN-PAGE FEEDBACK + COPYABLE SUMMARY)
+  // =====================================================================
   var contactForm = document.getElementById('contact-form');
   var contactFeedback = document.getElementById('contact-feedback');
   if (contactForm && contactFeedback) {
@@ -625,7 +658,9 @@
     });
   }
 
+  // =====================================================================
   // 9. THREE.JS 3D LIQUID-GLASS MONOLITH HERO SCENE
+  // =====================================================================
   function initHero3D() {
     var canvas = document.getElementById('hero-3d-canvas');
     if (!canvas || !window.THREE) return;
@@ -653,7 +688,9 @@
     resize();
     window.addEventListener('resize', resize);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    // Monochrome Studio Lighting
+    var ambient = new THREE.AmbientLight(0xffffff, 0.35);
+    scene.add(ambient);
 
     var keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
     keyLight.position.set(5, 6, 6);
@@ -663,27 +700,33 @@
     rimLight.position.set(-5, -3, 3);
     scene.add(rimLight);
 
-    var knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.55, 0.42, 160, 28),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x111111,
-        metalness: 0.92,
-        roughness: 0.12,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        reflectivity: 1.0
-      })
-    );
+    // Sculptural Liquid-Glass TorusKnot Core
+    var knotGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 160, 28);
+    var knotMat = new THREE.MeshPhysicalMaterial({
+      color: 0x111111,
+      metalness: 0.92,
+      roughness: 0.12,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      reflectivity: 1.0
+    });
+    var knot = new THREE.Mesh(knotGeo, knotMat);
     knot.position.set(1.3, 0.1, -1.2);
     scene.add(knot);
 
-    var halo = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.65, 1),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.075 })
-    );
+    // Architectural Wireframe Halo
+    var haloGeo = new THREE.IcosahedronGeometry(2.65, 1);
+    var haloMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.075
+    });
+    var halo = new THREE.Mesh(haloGeo, haloMat);
     halo.position.copy(knot.position);
     scene.add(halo);
 
+    // Monochrome Fine Dust Field
     var pCount = 260;
     var positions = new Float32Array(pCount * 3);
     for (var i = 0; i < pCount; i++) {
@@ -693,10 +736,13 @@
     }
     var pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    var particles = new THREE.Points(
-      pGeo,
-      new THREE.PointsMaterial({ color: 0xffffff, size: 0.028, transparent: true, opacity: 0.45 })
-    );
+    var pMat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.028,
+      transparent: true,
+      opacity: 0.45
+    });
+    var particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
     var targetX = 0;
@@ -728,7 +774,9 @@
     animate();
   }
 
-  // 10. INTERACTIVE 3D WIREFRAME GLOBE
+  // =====================================================================
+  // 10. INTERACTIVE 3D WIREFRAME GLOBE (GLOBAL CONNECTIONS)
+  // =====================================================================
   function initGlobe() {
     var canvas = document.getElementById('globe-canvas');
     if (!canvas) return;
@@ -750,6 +798,7 @@
     resizeGlobe();
     window.addEventListener('resize', resizeGlobe);
 
+    // Generate Fibonacci sphere points
     var pts = [];
     var totalPts = 210;
     var goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -757,7 +806,12 @@
       var y = 1 - (i / (totalPts - 1)) * 2;
       var r = Math.sqrt(1 - y * y);
       var theta = goldenAngle * i;
-      pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r, highlight: i % 19 === 0 });
+      pts.push({
+        x: Math.cos(theta) * r,
+        y: y,
+        z: Math.sin(theta) * r,
+        highlight: i % 19 === 0
+      });
     }
 
     var rotY = 0;
@@ -771,11 +825,15 @@
       lastX = e.clientX;
       lastY = e.clientY;
     });
-    window.addEventListener('pointerup', function () { isDragging = false; });
+    window.addEventListener('pointerup', function () {
+      isDragging = false;
+    });
     window.addEventListener('pointermove', function (e) {
       if (!isDragging) return;
-      rotY += (e.clientX - lastX) * 0.008;
-      rotX = Math.max(-1.1, Math.min(1.1, rotX + (e.clientY - lastY) * 0.008));
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      rotY += dx * 0.008;
+      rotX = Math.max(-1.1, Math.min(1.1, rotX + dy * 0.008));
       lastX = e.clientX;
       lastY = e.clientY;
     });
@@ -789,6 +847,7 @@
       var cy = height / 2;
       var radius = Math.min(width, height) * 0.37;
 
+      // Subtle glass rim circle
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
@@ -805,16 +864,21 @@
         var z1 = p.z * cosY + p.x * sinY;
         var y2 = p.y * cosX - z1 * sinX;
         var z2 = z1 * cosX + p.y * sinX;
+
         var scale = 2.6 / (2.6 - z2 * 0.65);
-        projected.push({ x: cx + x1 * radius * scale, y: cy + y2 * radius * scale, z: z2, highlight: p.highlight });
+        var sx = cx + x1 * radius * scale;
+        var sy = cy + y2 * radius * scale;
+        projected.push({ x: sx, y: sy, z: z2, highlight: p.highlight });
       }
 
+      // Connect highlighted idea nodes on front hemisphere
       var frontNodes = projected.filter(function (p) { return p.highlight && p.z > -0.15; });
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.lineWidth = 0.8;
       for (var a = 0; a < frontNodes.length; a++) {
         for (var b = a + 1; b < frontNodes.length; b++) {
-          if (Math.hypot(frontNodes[a].x - frontNodes[b].x, frontNodes[a].y - frontNodes[b].y) < radius * 1.15) {
+          var dist = Math.hypot(frontNodes[a].x - frontNodes[b].x, frontNodes[a].y - frontNodes[b].y);
+          if (dist < radius * 1.15) {
             ctx.beginPath();
             ctx.moveTo(frontNodes[a].x, frontNodes[a].y);
             ctx.quadraticCurveTo(cx, cy - radius * 0.15, frontNodes[b].x, frontNodes[b].y);
@@ -823,12 +887,16 @@
         }
       }
 
+      // Draw sphere dots
       for (var j = 0; j < projected.length; j++) {
         var pt = projected[j];
         var alpha = Math.max(0.08, (pt.z + 1) * 0.48);
+        var dotR = pt.highlight ? 2.8 : 1.35;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.highlight ? 2.8 : 1.35, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.min(1, pt.highlight ? alpha + 0.35 : alpha).toFixed(2) + ')';
+        ctx.arc(pt.x, pt.y, dotR, 0, Math.PI * 2);
+        ctx.fillStyle = pt.highlight
+          ? 'rgba(255, 255, 255, ' + Math.min(1, alpha + 0.35).toFixed(2) + ')'
+          : 'rgba(255, 255, 255, ' + alpha.toFixed(2) + ')';
         ctx.fill();
       }
     }
